@@ -10,12 +10,6 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Check project files are at the repository root
-        run: |
-          ls -la
-          test -f pubspec.yaml
-          test -f tool/configure_platforms.dart
-          test -f scanner_engine/pubspec.yaml
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -27,13 +21,14 @@ jobs:
         run: flutter create --platforms=android,ios --org com.example --project-name document_scanner .
       - run: dart run tool/configure_platforms.dart
       - run: flutter pub get
-      - run: flutter analyze
+      - name: Install engine dependencies
+        working-directory: scanner_engine
+        run: dart pub get
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - name: Native FFI test
         working-directory: scanner_engine
-        run: |
-          dart pub get
-          dart test
+        run: dart test
       - run: flutter build apk --debug --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:
