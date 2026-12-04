@@ -1,0 +1,27 @@
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
+**/android/key.properties
+# iOS
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+*.mobileprovision
+*.p12
+# Secrets
+.env
